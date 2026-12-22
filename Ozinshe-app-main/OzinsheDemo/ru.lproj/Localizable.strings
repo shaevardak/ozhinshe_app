@@ -1,0 +1,14 @@
+/* 
+  Localizable.strings
+  OzinsheDemo
+
+  Created by Диас Нургалиев on 27.10.2023.
+  
+*/
+"MY_PROFILE" = "Мой профиль";
+"LANGUAGE" = "Язык";
+"PASSWORD" = "Пароль";
+"INFO" = "Личные данные";
+"EDIT" = "Редактировать";
+"SWITCH" = "Темная тема";
+"CONNECTION_ERROR" = "Ошибка соединения";

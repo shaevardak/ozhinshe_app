@@ -1,0 +1,33 @@
+name: Build iOS Simulator app
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build for simulator
+        run: |
+          xcodebuild \
+            -workspace OzinsheDemo.xcworkspace \
+            -scheme OzinsheDemo \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Zip app
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          ditto -c -k --keepParent OzinsheDemo.app "$GITHUB_WORKSPACE/OzinsheDemo.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OzinsheDemo-simulator
+          path: OzinsheDemo.zip
